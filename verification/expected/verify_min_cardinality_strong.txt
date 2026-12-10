@@ -1,0 +1,13 @@
+PASS: common radius = 137/500 = 0.274
+PASS: 137/500 < (sqrt(7)-1)/6 by exact integer arithmetic
+PASS: constructed 16 seven-facility layouts (4 corners, 8 sides, 4 spokes)
+PASS: all 120 PAIRS of fourteen-disk unions cover the ENTIRE unit square
+MAXIMUM squared covering radius, exact = 1557154782812569/20741760400000000
+MAXIMUM covering radius, displayed as decimal = 0.273995282495789
+SHORTEST margin to target radius = 4.71750421127e-06
+EXACT squared-distance margin = 53620977831/20741760400000000
+WORST pair (1-based) and worst point = (9, 15, (Fraction(1, 1), Fraction(68922613, 144020000)))
+EXACT Voronoi vertices inspected = 8324
+Time = 1.65 seconds
+THEOREM: Every 15-point set in [0,1]^2 admits 7 disks of radius 137/500.
+THEOREM: The minimum cardinality attaining R7_area is exactly 16.

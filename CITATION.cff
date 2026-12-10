@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this repository when using these proof certificates."
+title: "Exact Optimality, Finite Attainment, and Minimum Cardinality for p = 7"
+type: software
+authors:
+  - family-names: Kalczynski
+    given-names: Pawel
+  - family-names: Drezner
+    given-names: Zvi
+  - family-names: Brimberg
+    given-names: Jack
+repository-code: "https://github.com/csuf-dr-k/area-p-center-attainment-p7"
+version: "0.1.0"
+keywords:
+  - p-center
+  - circle covering
+  - finite attainment
+  - minimum cardinality
+  - exact optimization
+  - Lean

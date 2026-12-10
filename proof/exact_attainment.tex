@@ -1,0 +1,195 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\section{An exact finite-demand certificate for seven centers}
+
+Let $Q=[0,1]^2$ and let $\rho_7(W)$ denote the optimal
+Euclidean seven-center radius for a demand set $W\subseteq Q$,
+with facilities located in $Q$. Set
+\[
+ r=\frac{\sqrt7-1}{6},\qquad
+ a=1-2r=\frac{4-\sqrt7}{3},\qquad
+ b=\frac a2,\qquad q=\frac a4.
+\]
+
+Consider the following 16-point demand set $V=C\cup S\cup I$:
+\begin{align*}
+ C={}&\{(0,0),(0,1),(1,0),(1,1)\},\\
+ S={}&\{(0,a),(0,1-a),(1,a),(1,1-a),\\
+ &\qquad(a,0),(1-a,0),(a,1),(1-a,1)\},\\
+ I={}&\{(b,\tfrac12),(1-b,\tfrac12),
+          (\tfrac12,b),(\tfrac12,1-b)\}.
+\end{align*}
+
+\begin{proposition}
+For this demand set,
+\[
+ \rho_7(V)=\rho_7(Q)=\frac{\sqrt7-1}{6}.
+\]
+\end{proposition}
+
+\begin{proof}
+First, seven disks of radius $r$ cover $Q$.
+Place their centers at
+\[
+ F=\left\{
+ (\tfrac14,q),(\tfrac34,q),
+ (0,\tfrac12),(\tfrac12,\tfrac12),(1,\tfrac12),
+ (\tfrac14,1-q),(\tfrac34,1-q)
+ \right\}.
+\]
+
+The parameters satisfy
+\[
+ r+2q=\tfrac12,\qquad
+ r^2=\tfrac1{16}+q^2,\qquad r>\tfrac14.
+\]
+
+For $0\le x\le\tfrac14$, the disk centered at
+$(\tfrac14,q)$ covers the vertical interval from $y=0$ up to
+\[
+ L(x)=q+\sqrt{r^2-(x-\tfrac14)^2}.
+\]
+The disk centered at $(0,\tfrac12)$ covers the interval from
+\[
+ M(x)=\tfrac12-\sqrt{r^2-x^2}
+\]
+up to $y=\tfrac12$.
+
+The first interval contains $y=0$ because
+$\sqrt{r^2-(x-\tfrac14)^2}\ge q$.
+To prove that the intervals overlap, it suffices to show
+\[
+ \sqrt{r^2-(x-\tfrac14)^2}
+ +\sqrt{r^2-x^2}\ge\tfrac12-q.
+\]
+
+Put $h=\tfrac14$, $u=x(h-x)\ge0$,
+$A=r^2-x^2$, and $B=r^2-(h-x)^2$.
+Using $r^2=h^2+q^2$ gives
+\[
+ A+B=r^2+q^2+2u,\qquad
+ AB=r^2q^2+2r^2u+u^2.
+\]
+Consequently,
+\[
+ (\sqrt A+\sqrt B)^2
+ =A+B+2\sqrt{AB}\ge(r+q)^2.
+\]
+Since $r+q=\tfrac12-q$, the required overlap follows.
+
+Reflection about $x=\tfrac14$ proves coverage for
+$\tfrac14\le x\le\tfrac12$, using the disk centered at
+$(\tfrac12,\tfrac12)$ in place of that at $(0,\tfrac12)$.
+Reflections about $x=\tfrac12$ and $y=\tfrac12$ prove
+coverage of all of $Q$. Therefore
+\[
+ \rho_7(Q)\le r.
+\]
+
+For the lower bound, construct a graph $H$ on $V$ in which
+two distinct vertices are adjacent precisely when their
+Euclidean distance is strictly less than $2r$.
+
+The identities
+\[
+ 1-a=2r,\qquad \tfrac12-b=r,\qquad
+ \tfrac14+b^2=4r^2,
+\]
+and
+\[
+ 2a^2-4r^2=\frac{38-14\sqrt7}{9}>0
+\]
+permit exact algebraic comparison of all pairwise distances.
+
+The counts by point class are
+\[
+\begin{array}{crrr}
+\text{Pair class}&d<2r&d=2r&d>2r\\ \hline
+ C\text{--}C&0&0&6\\
+ C\text{--}S&8&8&16\\
+ C\text{--}I&0&8&8\\
+ S\text{--}S&4&0&24\\
+ S\text{--}I&8&8&16\\
+ I\text{--}I&4&2&0\\ \hline
+ \text{Total}&24&26&70
+\end{array}
+\]
+
+Each corner is adjacent only to the two nearest points of
+$S$ on its incident sides. On each side, the two points of
+$S$ are adjacent to each other and to the corresponding
+point of $I$. These are the only four triangles of $H$.
+
+The four interior points induce a four-cycle: two interior
+points are adjacent exactly when one is horizontal and
+the other vertical relative to the square's center.
+
+There are no other edges and no clique of size four.
+In particular, points of $S$ on different adjacent sides
+are separated by at least $a\sqrt2>2r$, and points on
+opposite sides are separated by at least $1$.
+A side point is at distance exactly $2r$ from the
+appropriate interior point on an adjacent side.
+
+Suppose that at most seven disks of radius $r'<r$ cover $V$.
+Assign each vertex to one covering disk. Vertices assigned
+to the same disk have mutual distances at most
+$2r'<2r$, so each nonempty assignment class is a clique
+of $H$.
+
+Let $t$ denote the number of three-vertex cliques in such a
+partition into at most seven cliques. The only possible
+triangles are the four mutually disjoint side triangles.
+The maximum number of vertices covered is $14+t$, so
+$t\ge2$.
+
+If $t=2$, the remaining ten vertices must form five pairs.
+When the selected side triangles are adjacent, their
+common corner has no remaining neighbor.
+When they are opposite, all four corners must be paired
+with side points on the other two sides, leaving the two
+opposite interior points, which are not adjacent.
+Both cases are impossible.
+
+If $t=3$, the two corners on the side opposite the
+unselected side have no remaining neighbors and require
+two singletons. Of the seven vertices remaining after
+removing the three triangles, the other five require
+at least three further cliques, since no additional
+triangle is allowed. This exceeds the four available
+cliques.
+
+If $t=4$, the triangles account for twelve vertices and
+the four mutually nonadjacent corners require four
+singletons, giving eight cliques.
+
+Every clique partition of $V$ therefore requires at
+least eight parts, contradicting the existence of a
+seven-disk covering of radius strictly smaller than $r$.
+
+Hence $\rho_7(V)\ge r$. Together with
+$V\subseteq Q$ and the upper bound,
+\[
+ r\le\rho_7(V)\le\rho_7(Q)\le r.
+\]
+This proves the proposition.
+\end{proof}
+
+\paragraph{Scope.}
+This self-contained mathematical proof establishes exact
+global optimality and finite attainment. Minimum cardinality
+is established separately in \texttt{minimum\_cardinality.tex}.
+
+The present proof does not rely on a numerical optimization
+solver, a computer algebra system, or a Lean certificate.
+
+\end{document}

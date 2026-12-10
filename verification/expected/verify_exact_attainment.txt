@@ -1,0 +1,16 @@
+PASS: 16 distinct demand points in the unit square
+Pair class | Below | Equal | Above
+CC | 0 | 0 | 6
+CS | 8 | 8 | 16
+CI | 0 | 8 | 8
+SS | 4 | 0 | 24
+SI | 8 | 8 | 16
+II | 4 | 2 | 0
+TOTAL | 24 | 26 | 70
+PASS: all 120 exact distance comparisons
+PASS: exactly four mutually disjoint side triangles
+PASS: no clique of cardinality four or greater
+EXACT minimum clique-partition cardinality = 8
+PASS: seven disks of radius strictly below R7 cannot cover V
+PASS: exact identities for the continuous covering proof
+EXACT ATTAINMENT AUDIT: PASS

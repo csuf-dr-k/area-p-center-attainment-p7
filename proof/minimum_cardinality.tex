@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+
+\newtheorem{theorem}{Theorem}
+
+\begin{document}
+
+\section{Minimum cardinality of a finite certificate for seven centers}
+
+Let $Q=[0,1]^2$, and let $\rho_7(V)$ denote the optimal
+Euclidean seven-center radius for a demand set $V\subseteq Q$.
+
+The accompanying mathematical proof in
+\texttt{exact\_attainment.tex} establishes that a set of
+16 demand points attains the exact area radius
+\[
+ R_7^*=\frac{\sqrt7-1}{6}.
+\]
+
+\begin{theorem}
+For every $V\subseteq Q$ with $|V|\le15$,
+\[
+ \rho_7(V)\le\frac{1371}{5000}=0.2742
+ <\frac{\sqrt7-1}{6}=R_7^*.
+\]
+Consequently, the minimum cardinality of a finite demand
+set attaining the seven-center area optimum is exactly 16.
+\end{theorem}
+
+\begin{proof}
+Put $r=1371/5000$. Let $A$, $B$, and $C$ be the rational
+seven-facility layouts in Table~\ref{tab:layouts}.
+
+Let $T(x,y)=(1-y,x)$ be the counterclockwise quarter-turn
+of $Q$, and let $S(x,y)=(1-x,y)$ be its vertical reflection.
+Form the family
+\[
+ \mathcal L=
+ \{T^kA,T^kC:k=0,1,2,3\}
+ \cup
+ \{T^kB,T^kSB:k=0,1,2,3\}.
+\]
+It consists of 16 different layouts, each containing seven
+facility locations in $Q$.
+
+\begin{table}[htbp]
+\centering
+\caption{Three rational seven-facility layouts.}
+\label{tab:layouts}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$A$ (corner orbit)&$B$ (boundary orbit)&$C$ (spoke orbit)\\
+\midrule
+$(0.399,0.148)$&$(0.811,0.803)$&$(0.127,0.764)$\\
+$(0.811,0.190)$&$(0.811,0.409)$&$(0.133,0.239)$\\
+$(0.071,0.484)$&$(0.249,0.113)$&$(0.534,0.940)$\\
+$(0.545,0.565)$&$(0.387,0.467)$&$(0.523,0.542)$\\
+$(0.979,0.648)$&$(0.082,0.740)$&$(0.514,0.048)$\\
+$(0.235,0.871)$&$(0.749,0.106)$&$(0.932,0.749)$\\
+$(0.735,0.957)$&$(0.394,0.853)$&$(0.906,0.237)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For any two distinct layouts $L,L'\in\mathcal L$,
+their combined 14 disks of radius $r$ cover $Q$.
+This finite assertion is verified by a formally checked
+dyadic subdivision certificate.
+
+All facility coordinates are integer multiples of $1/1000$.
+For a dyadic square
+\[
+ D_{s,i,j}=[i/s,(i+1)/s]\times[j/s,(j+1)/s],
+ \qquad s=2^k,
+\]
+and a facility $(c_x/1000,c_y/1000)$ with integer
+$c_x,c_y$, define
+\[
+\begin{aligned}
+ d_x&=\max\{|1000i-sc_x|,\ |1000(i+1)-sc_x|\},\\
+ d_y&=\max\{|1000j-sc_y|,\ |1000(j+1)-sc_y|\}.
+\end{aligned}
+\]
+
+A sufficient condition for the entire closed square
+$D_{s,i,j}$ to lie within the radius-$r$ disk of this
+facility is
+\[
+ 25(d_x^2+d_y^2)\le1371^2s^2.
+\]
+
+Indeed, the maximum absolute coordinate deviations on
+an interval occur at its endpoints.
+
+Starting with $D_{1,0,0}=Q$, a square is accepted if
+one of the 14 facilities satisfies this inequality.
+Otherwise, it is subdivided into four equal closed squares.
+
+All 120 pairs are accepted with at most ten subdivisions.
+The accompanying Lean development proves the soundness
+of the acceptance and subdivision steps and verifies
+the 120 finite integer certificates by kernel evaluation
+using \texttt{decide +kernel}.
+
+In particular, the relevant declarations are
+\begin{quote}
+\ttfamily
+P7.checkBox\_sound\\
+P7.certificate\\
+P7.two\_layouts\_cover\\
+P7.every\_fifteen\_points\\
+P7.covered\_iff\_distance\\
+P7.rational\_bound\_strict\\
+P7.seven\_facilities
+\end{quote}
+
+Their audited axiom dependencies are subsets of
+\texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. No native-computation axiom is used.
+
+Independently, an exact rational Voronoi-vertex computation
+for these same 120 pairs establishes
+\[
+ \max_{\substack{L,L'\in\mathcal L\\L\ne L'}}
+ \max_{x\in Q}\min_{z\in L\cup L'}\|x-z\|_2^2
+ =
+ \frac{481}{6400}
+ <
+ \left(\frac{1371}{5000}\right)^2,
+\]
+with exact squared-distance margin
+$2939/100000000>0$.
+
+The rational Voronoi calculation provides an independent
+verification and is not required by the Lean proof.
+
+Now define
+\[
+ U_L=Q\setminus
+ \bigcup_{z\in L}\overline B(z,r).
+\]
+
+Pairwise coverage implies
+$U_L\cap U_{L'}=\varnothing$ whenever $L\ne L'$.
+Since the 16 uncovered sets are pairwise disjoint,
+a set of at most 15 demand points cannot intersect
+all of them.
+
+Therefore, at least one layout $L\in\mathcal L$ covers
+every point of $V$ at radius $r$, proving
+$\rho_7(V)\le r$.
+
+Finally,
+\[
+ (1+6r)^2<7
+ \quad\Longrightarrow\quad
+ r<\frac{\sqrt7-1}{6}.
+\]
+
+The independently established 16-point attaining
+configuration therefore has minimum possible cardinality.
+\end{proof}
+
+\paragraph{Additional independent certificate.}
+The accompanying stronger rational Python certificate
+uses a separate family of rational layouts and establishes
+the improved universal bound
+\[
+ \rho_7(V)\le\frac{137}{500}=0.2740
+ \qquad (|V|\le15).
+\]
+Its exact maximum squared pair-union covering radius is
+\[
+ \frac{1557154782812569}{20741760400000000}.
+\]
+This stronger bound is not asserted to have been formally
+verified in Lean and is not needed for the minimum-cardinality
+theorem.
+
+\paragraph{Scope of formal verification.}
+The Lean development establishes the universal 15-point
+covering bound and its strict separation from $R_7^*$.
+Exact global optimality and attainment by the specified
+16-point demand set are established by the separate
+self-contained mathematical proof.
+
+\end{document}

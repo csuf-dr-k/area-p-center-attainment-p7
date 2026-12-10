@@ -1,0 +1,30 @@
+'P7.checkBox_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7.certificate' depends on axioms: [propext]
+'P7.two_layouts_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7.every_fifteen_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7.covered_iff_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7.rational_bound_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P7.seven_facilities' depends on axioms: [propext]
+	Command being timed: "lake env lean AxiomAudit.lean"
+	User time (seconds): 2.17
+	System time (seconds): 1.95
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 6095088
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 127353
+	Voluntary context switches: 4302
+	Involuntary context switches: 51
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

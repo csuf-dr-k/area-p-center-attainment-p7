@@ -1,0 +1,2 @@
+add9edaef98f295b2b46caba4a374ab39480c6561e41264b1f8c5763bccad73f  p7_lean_minimality_v5.zip
+1ae24b5d11fa391378573f98db59d2cbb854581c8a85d5cdae074c8b2715202e  p7_minimum_cardinality_certificate.zip

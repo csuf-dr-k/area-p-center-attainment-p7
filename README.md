@@ -178,8 +178,7 @@ memory of approximately 7.7 GiB on the development machine.
 
 Runtime and memory consumption may vary across systems.
 
-Independent clean-room verification is a separate
-publication checkpoint.
+Independent clean-room verification of the baseline commit has passed.
 
 ## Artifact provenance
 
@@ -198,3 +197,18 @@ The resulting proof was successfully compiled and audited.
 `SHA256SUMS.txt` records the hashes of the authoritative
 proof sources, verification programs, pinned configuration,
 documentation, and deterministic reference outputs.
+
+## Publication authors, citation and licensing
+
+Pawel Kalczynski and Zvi Drezner — College of Business and Economics,
+California State University-Fullerton, Fullerton, CA 92834, USA;
+Jack Brimberg — Dept. of Mathematics & Computer Science,
+Royal Military College of Canada, Kingston, ON, Canada.
+
+Please use [CITATION.cff](CITATION.cff) to cite this repository.
+Original software and formal proof sources are licensed under
+[Apache-2.0](LICENSE); original mathematical documentation under
+[CC BY 4.0](LICENSE-DOCS), subject to the scope and third-party exclusions
+in [NOTICE](NOTICE).
+
+The reported clean-room verification of the baseline commit passed; see [PROVENANCE.md](PROVENANCE.md). This is proof reverification, not a claim of complete historical certificate regeneration or independent referee review.
